@@ -16,14 +16,39 @@ Version is alfa, but working. Can be running by any \*nix platform with **m4** p
 
 ## Syntax
 Now support next commands:
-### Create services definition
+### Set template name and attribs
 ```
-SERVICE(service_name,Display,Description)
+TEMPL_NAME(<template_name>)
+```
+where:
+- template_name - Name exists template for used into next command
+
+```
+TEMPL_ATTR(<rule_name>,<name_field-1>,<name_field-2>,...)
+```
+where:
+- rule_name - rule name in to template
+- name_field-1(2...) - field names from template
+It is macros will be set names attributes for fill in to service
+
+
+### Create service
+```
+SERVICE(<service_name>,<Display>,<Description>)
 ```
 where:
 - service_name - instance name of the creating service
 - Display - display name field
 - Description - description name field
+
+### Set fields values for service
+```
+VALUES([<service_name>,][{0|1|2|3|...}], Value-1, Value-2, ...)
+```
+where:
+- service_name - name of service for setting
+- 0|1|2|3|... - number rules set
+- Value-1(2...) - value of field
 
 to be continue...
 
